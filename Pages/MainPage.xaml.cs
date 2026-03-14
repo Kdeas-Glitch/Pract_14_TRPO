@@ -60,5 +60,18 @@ namespace Pract_12.Pages
         {
             NavigationService.Navigate(new RoleList());
         }
+
+        private void Groups(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new GroupInteresPage());
+        }
+
+        private void Add_group(object sender, RoutedEventArgs e)
+        {
+            if (student == null)
+                MessageBox.Show("Выберите пользователя!");
+            else
+                NavigationService.Navigate(new AddEditUserInteresGroup(student));
+        }
     }
 }

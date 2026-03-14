@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP
 C:\Users\st310-04\Desktop\Демин\Pract_13_TRPO\App.xaml
-5-1681174129
+81683439241
 22104300131
-49-2100637543
+441901142896
 231-1408699749
-MainWindow.xaml;Pages\MainPage.xaml;Pages\RoleList.xaml;Pages\UserFormPage.xaml;Pages\UserProfileFormPage.xaml;
+MainWindow.xaml;Pages\AddEditInterstedGroupPage.xaml;Pages\AddEditUserInteresGroup.xaml;Pages\GroupInteresPage.xaml;Pages\MainPage.xaml;Pages\RoleList.xaml;Pages\UserFormPage.xaml;Pages\UserProfileFormPage.xaml;
 
-False
+True
 

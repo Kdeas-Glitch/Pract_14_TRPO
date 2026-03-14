@@ -72,15 +72,7 @@ namespace Pract_12.Pages
                 ex = true;
             }
 
-            if (ex)
-            {
-                if (isEdit)
-                    _service.Commit();
-                else
-                    _service.Add(_student);
-                NavigationService.GoBack();
-            }
-            else
+            if (!ex)
             {
                 _student.UserProfile = null;
             }

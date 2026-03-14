@@ -1,4 +1,6 @@
-﻿using Pract_12.Data;
+﻿using Microsoft.IdentityModel.Tokens;
+
+using Pract_12.Data;
 using Pract_12.Service;
 
 using System;
@@ -24,6 +26,7 @@ namespace Pract_12.Pages
     public partial class StudentFormPage : Page
     {
         private UsersService _service = new();
+        private RolesService _servicerole = new();
         public User _student = new();
         bool isEdit = false;
         public StudentFormPage(User? _editStudent = null)
@@ -38,9 +41,10 @@ namespace Pract_12.Pages
         }
         private void save(object sender, RoutedEventArgs e)
         {
-            bool ex = false;
+            bool ex = true;
             if (_student.UserProfile != null)
             {
+                ex = false;
                 if (_student.UserProfile.Bio == "" || _student.UserProfile.Bio == null)
                 {
                     _student.UserProfile.Bio = null;
@@ -74,10 +78,15 @@ namespace Pract_12.Pages
                     ex = true;
                 }
             }
-
-
-            if (ex)
+            if (Roless.Text != "")
             {
+
+
+                if (!ex)
+                {
+                    _service.RemoveProf(_student.UserProfile);
+                    _student.UserProfile = null;
+                }
                 if (isEdit)
                     _service.Commit();
                 else
@@ -86,9 +95,9 @@ namespace Pract_12.Pages
             }
             else
             {
-                _student.UserProfile = null;
-                NavigationService.GoBack();     
+                MessageBox.Show("Выберите Роль");
             }
+
         }
         private void back(object sender, RoutedEventArgs e)//как исправить ошибку
         {

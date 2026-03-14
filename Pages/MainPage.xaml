@@ -26,6 +26,8 @@
             <Button Style="{DynamicResource MaterialDesignFlatButton}" Click="go_form">Добавить</Button>
             <Button Style="{DynamicResource MaterialDesignFlatButton}" Click="remove">Удалить</Button>
             <Button Style="{DynamicResource MaterialDesignFlatButton}" Click="Roles">Роли</Button>
+            <Button Style="{DynamicResource MaterialDesignFlatButton}" Click="Groups">Группы</Button>
+            <Button Style="{DynamicResource MaterialDesignFlatButton}" Click="Add_group">Доавить в группу</Button>
         </StackPanel>
         <ListView Grid.Row="1" ItemsSource="{Binding service.Users}" MouseDoubleClick="Edit" SelectedItem="{Binding student}">
             <ListView.ItemTemplate>
@@ -41,11 +43,24 @@
                                     </Style.Triggers>
                                 </Style>
                             </StackPanel.Style>
-                            <TextBlock >
-                            <Run Text="Аватар: "/>
-                            </TextBlock>
-                            <Image Width="50" Height="50" 
+                        </StackPanel>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0 10">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding UserProfile.AvatarUrl}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <TextBlock >
+                                        <Run Text="Аватар: "/>
+                                        </TextBlock>
+                                    <Image Width="50" Height="50" 
                                     Source="{Binding UserProfile.AvatarUrl, Converter={StaticResource BoolToVis}}"/>
+                                </StackPanel>
                             
                            
                         </StackPanel>

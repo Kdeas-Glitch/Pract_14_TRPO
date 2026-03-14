@@ -41,11 +41,18 @@ namespace Pract_12.Data
             get => bio;
             set => SetProperty(ref bio, value);
         }
+        private int _userId;
+        public int UserId
+        {
+            get => _userId;
+            set => SetProperty(ref _userId, value);
+        }
         private User _user;
         public User User
         {
             get => _user;
             set => SetProperty(ref _user, value);
         }
+
     }
 }

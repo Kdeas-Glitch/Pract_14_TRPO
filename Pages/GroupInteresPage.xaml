@@ -1,0 +1,61 @@
+﻿<Page x:Class="Pract_12.Pages.GroupInteresPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract_12.Pages"
+            xmlns:m ="http://materialdesigninxaml.net/winfx/xaml/themes"
+   xmlns:validators="clr-namespace:Pract_12.ValidationRules"
+xmlns:converters="clr-namespace:Pract_12.Convertor"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="GroupInteresPage">
+    <Page.Resources>
+        <converters:ModConvertor x:Key="moderatorConverter"/>
+    </Page.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Vertical" Margin="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Добавить" Click="Add_Click"/>
+            <Button Content="Редактировать" Click="Edit_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Назад" Click="Back_Button"/>
+            <Button Content="Удалить" Click="Delete_Click"/>
+            </StackPanel>
+            <ListBox ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}" SelectionChanged="ListBox_SelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="Название: " FontSize="18"/>
+                                <Label Content="{Binding Title}" FontSize="18"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Описание "/>
+                                <TextBlock TextWrapping="Wrap" Text="{Binding Description}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        <ListView Margin="10" Grid.Column="1" ItemsSource="{Binding UsersInGroup}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <Label Content="{Binding User.Name}" FontSize="20"/>
+                        <TextBlock Text="{Binding User.Email}"/>
+                        <TextBlock Text="{Binding User.UserProfile.Phone}"/>
+                        <TextBlock Text="{Binding IsModerator, Converter={StaticResource moderatorConverter}}"/>
+                        <TextBlock Text="{Binding JoinedAt}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

@@ -22,6 +22,27 @@ namespace Pract_12.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Pract_12.Data.InterestGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("InterestGroups");
+                });
+
             modelBuilder.Entity("Pract_12.Data.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -76,10 +97,34 @@ namespace Pract_12.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Pract_12.Data.UserInterestGroup", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InterestGroupId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsModerator")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("JoinedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "InterestGroupId");
+
+                    b.HasIndex("InterestGroupId");
+
+                    b.ToTable("UserInterestGroups");
+                });
+
             modelBuilder.Entity("Pract_12.Data.UserProfile", b =>
                 {
                     b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AvatarUrl")
                         .HasColumnType("nvarchar(max)");
@@ -93,7 +138,13 @@ namespace Pract_12.Migrations
                     b.Property<string>("Phone")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("UserProfiles");
                 });
@@ -109,15 +160,39 @@ namespace Pract_12.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("Pract_12.Data.UserInterestGroup", b =>
+                {
+                    b.HasOne("Pract_12.Data.InterestGroup", "InterestGroup")
+                        .WithMany("UserInterestGroups")
+                        .HasForeignKey("InterestGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Pract_12.Data.User", "User")
+                        .WithMany("UserInterestGroups")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("InterestGroup");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Pract_12.Data.UserProfile", b =>
                 {
                     b.HasOne("Pract_12.Data.User", "User")
                         .WithOne("UserProfile")
-                        .HasForeignKey("Pract_12.Data.UserProfile", "Id")
+                        .HasForeignKey("Pract_12.Data.UserProfile", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Pract_12.Data.InterestGroup", b =>
+                {
+                    b.Navigation("UserInterestGroups");
                 });
 
             modelBuilder.Entity("Pract_12.Data.Role", b =>
@@ -127,6 +202,8 @@ namespace Pract_12.Migrations
 
             modelBuilder.Entity("Pract_12.Data.User", b =>
                 {
+                    b.Navigation("UserInterestGroups");
+
                     b.Navigation("UserProfile");
                 });
 #pragma warning restore 612, 618

@@ -15,6 +15,7 @@ namespace Pract_12.Service
     {
         private readonly AppDbContext _db = BaseDbService.Instance.Context;
         public ObservableCollection<User> Users { get; set; } = new();
+        public ObservableCollection<UserProfile> UserProfiles { get; set; } = new();
         public UsersService()
         {
             GetAll();
@@ -55,6 +56,15 @@ namespace Pract_12.Service
             if (Commit() > 0)
                 if (Users.Contains(student))
                     Users.Remove(student);
+        }
+        public void RemoveProf(UserProfile profile)
+        {
+            var prof = _db.UserProfiles
+                .ToList();
+            if (prof.Contains(profile))
+            {
+                _db.Remove<UserProfile>(profile);
+            }
         }
     }
 }

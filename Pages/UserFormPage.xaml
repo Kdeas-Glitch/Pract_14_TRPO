@@ -85,10 +85,11 @@ ValidatesOnDataErrors="True">
             </StackPanel>
             <StackPanel>
                 <Label>Роль</Label>
-                <ComboBox m:HintAssist.Hint="Роли"
+                <ComboBox x:Name="Roless" m:HintAssist.Hint="Роли"
                     ItemsSource="{Binding Source={StaticResource rService},Path=Roles}"
                           DisplayMemberPath="Title"
-                          SelectedItem="{Binding Role}"/>
+                          SelectedItem="{Binding Role}">
+                </ComboBox>
             </StackPanel>
 
             <StackPanel>
